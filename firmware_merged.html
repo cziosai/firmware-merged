@@ -52,7 +52,7 @@
 			const len = arr.length;
 			for (let i = 0; i < len - 1; i++) {
 				for (let j = 0; j < len - 1 - i; j++) {
-					if (arr[j].offset > arr[j + 1].offset) {
+					if (arr[j].size > arr[j + 1].size) {
 						[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]; // ES6解构交换
 					}
 				}
@@ -99,7 +99,8 @@
 					{
 						buf: event.target.result,
 						length: event.target.result.byteLength,
-						offset: offset
+						offset: offset,
+						size: offset + event.target.result.byteLength
 					}
 					bufferArray.push(info);
 					job++;
@@ -115,15 +116,10 @@
 		
 		function createMergedFile() {
 			var index = bufferArray.length - 1;
-			var fileSize = bufferArray[index].offset + bufferArray[index].length;
-			u8buf = new Uint8Array(fileSize);
+			u8buf = new Uint8Array(bufferArray[index].size);
 			for(var i = 0; i < bufferArray.length; i++){
 				document.getElementById('percent').innerHTML = "已写入:" + (i + 1) + "个文件";
-				if(bufferArray[i].offset != 0){
-					u8buf.set(new Uint8Array(bufferArray[i].buf), bufferArray[i].offset);
-				}else{
-					u8buf.set(new Uint8Array(bufferArray[i].buf));
-				}
+				u8buf.set(new Uint8Array(bufferArray[i].buf), bufferArray[i].offset);
 			}
 			console.log("文件buffer生成成功");
 			document.getElementById("download_file").disabled = false;
