@@ -77,7 +77,8 @@
 				if(fileInput.files.length == 0){
 					continue;
 				}
-				validFiles.push(fileInput.files[0]);
+				var obj = {index: i,file: fileInput.files[0]};
+				validFiles.push(obj);
 			}
 			
 			if(validFiles.length == 0){
@@ -89,7 +90,7 @@
 			}
 			
 			for(var i = 0; i < validFiles.length; i++){
-				const num = i;
+				const num = validFiles[i].index;
                 var reader = new FileReader();
                 reader.onload = function (event) {
 					var offsetstr = document.getElementById("ota_file_offset" + num).value;
